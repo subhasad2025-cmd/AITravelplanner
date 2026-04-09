@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Itinerary – WanderAI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="result-page">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">🌍 WanderAI</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="planner.html">Plan Trip</a>
+        </div>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-card">
+            <div class="loading-globe">🌍</div>
+            <h3>Crafting your perfect trip...</h3>
+            <div class="loading-steps">
+                <div class="loading-step active" id="ls-1">🌦️ Fetching live weather data</div>
+                <div class="loading-step" id="ls-2">🗺️ Mapping your interests</div>
+                <div class="loading-step" id="ls-3">✨ Building your itinerary</div>
+            </div>
+            <div class="loading-bar-wrap">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Content (hidden until loaded) -->
+    <div class="results-content hidden" id="results-content">
+
+        <!-- Trip Header -->
+        <div class="trip-header">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="trip-header-inner">
+                <div class="trip-badge" id="weather-badge">🌤️ Weather loading...</div>
+                <h1 id="trip-title">Your Trip to <span class="gradient-text" id="trip-city">City</span></h1>
+                <div class="trip-meta">
+                    <span id="meta-duration">📅 2 Days</span>
+                    <span id="meta-budget">💰 Mid-Range</span>
+                    <span id="meta-weather">🌡️ Loading weather...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather Banner -->
+        <div class="weather-banner" id="weather-banner">
+            <div class="weather-main">
+                <div class="weather-icon-big" id="w-icon">⛅</div>
+                <div class="weather-details">
+                    <h2 id="w-city-name">City</h2>
+                    <p id="w-desc">Loading weather...</p>
+                    <div class="weather-stats">
+                        <span id="w-temp">--°C</span>
+                        <span>·</span>
+                        <span id="w-humidity">Humidity: --%</span>
+                        <span>·</span>
+                        <span id="w-wind">Wind: -- km/h</span>
+                    </div>
+                </div>
+            </div>
+            <div class="weather-alert" id="weather-alert">
+                <span class="alert-icon">💡</span>
+                <span id="weather-tip">Loading travel tip based on weather...</span>
+            </div>
+        </div>
+
+        <!-- Itinerary Days -->
+        <div class="itinerary-section">
+            <h2 class="section-title-sm">Your Day-by-Day Itinerary</h2>
+            <div class="days-container" id="days-container">
+                <!-- Days are dynamically injected by script.js -->
+            </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-section">
+            <h2 class="section-title-sm">📍 Explore the Area</h2>
+            <div class="map-placeholder" id="map-placeholder">
+                <div class="map-overlay-info">
+                    <span class="map-pin-anim">📍</span>
+                    <p id="map-city-label">Loading map for your destination...</p>
+                    <a id="map-link" href="#" target="_blank" class="btn-secondary">Open in Google Maps →</a>
+                </div>
+                <iframe id="map-iframe" src="" width="100%" height="100%" style="border:0; border-radius:16px;"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+            <a href="planner.html" class="btn-secondary">← Plan Another Trip</a>
+            <button onclick="window.print()" class="btn-primary">🖨️ Save / Print</button>
+        </div>
+
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state hidden" id="error-state">
+        <div class="error-state-inner">
+            <div class="error-emoji">😕</div>
+            <h2>Oops! Something went wrong</h2>
+            <p id="error-state-msg">We couldn't fetch weather data for that city. Please check the city name and try
+                again.</p>
+            <a href="planner.html" class="btn-primary">← Try Again</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">🌍 WanderAI</div>
+        <p>Built with ❤️ for wanderers everywhere</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

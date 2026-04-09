@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan Your Trip – WanderAI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="planner-page">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">🌍 WanderAI</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="planner.html" class="active">Plan Trip</a>
+        </div>
+    </nav>
+
+    <!-- Planner Hero -->
+    <div class="planner-hero">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <h1>Where are you<br /><span class="gradient-text">headed?</span></h1>
+        <p>Tell us a little about your trip and we'll do the rest.</p>
+    </div>
+
+    <!-- Planner Form -->
+    <div class="planner-container">
+        <div class="planner-card">
+
+            <!-- Step 1: City -->
+            <div class="form-step active" id="step-1">
+                <div class="step-header">
+                    <span class="step-num">01</span>
+                    <div>
+                        <h3>Your Destination</h3>
+                        <p>Enter the city you'd like to explore</p>
+                    </div>
+                </div>
+                <div class="input-wrap">
+                    <span class="input-icon">📍</span>
+                    <input type="text" id="city-input" placeholder="e.g. Paris, Tokyo, Mumbai..." autocomplete="off" />
+                </div>
+                <!-- Quick picks -->
+                <div class="quick-picks">
+                    <span class="quick-label">Popular:</span>
+                    <button class="quick-btn" onclick="setCity('Paris')">🗼 Paris</button>
+                    <button class="quick-btn" onclick="setCity('Tokyo')">🗾 Tokyo</button>
+                    <button class="quick-btn" onclick="setCity('Goa')">🌴 Goa</button>
+                    <button class="quick-btn" onclick="setCity('New York')">🗽 New York</button>
+                    <button class="quick-btn" onclick="setCity('Bali')">🏝️ Bali</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Duration -->
+            <div class="form-step" id="step-2">
+                <div class="step-header">
+                    <span class="step-num">02</span>
+                    <div>
+                        <h3>Trip Duration</h3>
+                        <p>How many days are you travelling?</p>
+                    </div>
+                </div>
+                <div class="duration-selector">
+                    <button class="duration-btn active" data-days="1">1 Day</button>
+                    <button class="duration-btn" data-days="2">2 Days</button>
+                    <button class="duration-btn" data-days="3">3 Days</button>
+                    <button class="duration-btn" data-days="5">5 Days</button>
+                </div>
+                <input type="hidden" id="duration-input" value="2" />
+            </div>
+
+            <!-- Step 3: Budget -->
+            <div class="form-step" id="step-3">
+                <div class="step-header">
+                    <span class="step-num">03</span>
+                    <div>
+                        <h3>Your Budget</h3>
+                        <p>What's your travel style?</p>
+                    </div>
+                </div>
+                <div class="budget-selector">
+                    <label class="budget-card" data-value="budget">
+                        <input type="radio" name="budget" value="budget" />
+                        <span class="budget-emoji">🎒</span>
+                        <strong>Budget</strong>
+                        <span>Backpacker-friendly</span>
+                    </label>
+                    <label class="budget-card" data-value="mid" class="selected">
+                        <input type="radio" name="budget" value="mid" checked />
+                        <span class="budget-emoji">✈️</span>
+                        <strong>Mid-Range</strong>
+                        <span>Comfortable travel</span>
+                    </label>
+                    <label class="budget-card" data-value="luxury">
+                        <input type="radio" name="budget" value="luxury" />
+                        <span class="budget-emoji">💎</span>
+                        <strong>Luxury</strong>
+                        <span>Premium experiences</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Step 4: Interests -->
+            <div class="form-step" id="step-4">
+                <div class="step-header">
+                    <span class="step-num">04</span>
+                    <div>
+                        <h3>Your Interests</h3>
+                        <p>Pick everything that excites you (select multiple)</p>
+                    </div>
+                </div>
+                <div class="interests-grid">
+                    <button class="interest-btn" data-interest="beach">🏖️ Beach</button>
+                    <button class="interest-btn" data-interest="temples">🛕 Temples</button>
+                    <button class="interest-btn" data-interest="food">🍜 Food & Dining</button>
+                    <button class="interest-btn" data-interest="shopping">🛍️ Shopping</button>
+                    <button class="interest-btn" data-interest="museums">🏛️ Museums</button>
+                    <button class="interest-btn" data-interest="nightlife">🎶 Nightlife</button>
+                    <button class="interest-btn" data-interest="nature">🌿 Nature</button>
+                    <button class="interest-btn" data-interest="adventure">🧗 Adventure</button>
+                    <button class="interest-btn" data-interest="art">🎨 Art & Culture</button>
+                    <button class="interest-btn" data-interest="photography">📸 Photography</button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-msg" id="error-msg">
+                <span>⚠️</span>
+                <span id="error-text">Please fill in all fields.</span>
+            </div>
+
+            <!-- Submit -->
+            <button class="btn-primary btn-full" id="plan-btn" onclick="submitPlan()">
+                <span id="btn-text">Generate My Itinerary ✨</span>
+                <div class="btn-loader hidden" id="btn-loader">
+                    <div class="spinner"></div>
+                    <span>Fetching weather & building plan...</span>
+                </div>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">🌍 WanderAI</div>
+        <p>Built with ❤️ for wanderers everywhere</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
